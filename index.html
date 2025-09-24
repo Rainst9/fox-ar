@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="">
+  <head>
+    <meta charset="UTF-8">
+    <link rel="icon" href="/favicon.ico">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fox AR</title>
+    <!-- 使用传统script标签加载A-Frame和AR.js，避免ES模块重复导入问题 -->
+    <script src="/aframe.min.js"></script>
+    <script src="/aframe-ar-nft.js"></script>
+  </head>
+  <body>
+    <body style="margin : 0px; overflow: hidden;">
+      <a-scene embedded arjs>
+      <a-marker preset="hiro">
+          <a-entity
+          position="0 0 0"
+          rotation="0 0 0"
+          scale="0.05 0.05 0.05"
+          gltf-model="/fox.gltf"
+          ></a-entity>
+      </a-marker>
+      <a-entity camera></a-entity>
+      </a-scene>
+  </body>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+  <script>
+    AFRAME.registerComponent('markerhandler', {
+      init: function () {
+        this.el.sceneEl.addEventListener('markerFound', () => {
+          // 重定向到自定义URL
+          window.location = 'https://www.google.com/';
+        })
+      }
+    });
+  </script>
+</html>
